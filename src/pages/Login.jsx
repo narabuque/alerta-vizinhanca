@@ -49,9 +49,13 @@ export default function Login() {
 
 <div className="space-y-3 mt-6">
 
+
+  <hr className="border-t border-gray-200 my-6" />
+
+
   {/* Botão Google */}
-  <button className="w-full flex items-center justify-center gap-3 bg-blue-700 text-white py-1 rounded-lg font-semibold hover:bg-blue-600 transition">
-    <span className="bg-white text-blue-100 w-7 h-7 flex items-center justify-center rounded-lg font-bold">
+  <button className="w-full flex items-center justify-center gap-3 bg-blue-700 text-white py-1 rounded-lg font-semibold hover:bg-blue-600 transition border-0 border-t-20">
+    <span className="bg-white text-blue-700 w-7 h-7 flex items-center justify-center rounded-lg font-bold">
       G
     </span>
     ENTRE COM O GOOGLE
