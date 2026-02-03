@@ -1,16 +1,52 @@
-# React + Vite
+# 🚨 Alerta Vizinhança
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web desenvolvida para auxiliar comunidades no registro e acompanhamento de alertas de segurança, promovendo comunicação rápida entre moradores e fortalecimento da vigilância comunitária.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## React Compiler
+## 🧠 Sobre o projeto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+O **Alerta Vizinhança** permite que usuários registrem ocorrências e alertas relevantes para sua região, facilitando o compartilhamento de informações importantes de forma simples e acessível.
 
-## Expanding the ESLint configuration
+O projeto foi desenvolvido com foco em organização de código, usabilidade e simulação de um sistema real utilizado por comunidades e bairros.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+
+## 🚀 Funcionalidades
+
+- Cadastro e login de usuários
+- Registro de alertas e ocorrências
+- Visualização de alertas cadastrados
+- Interface amigável e responsiva
+- Separação entre frontend e backend
+- Organização em componentes e rotas
+
+
+
+## 🛠️ Tecnologias utilizadas
+
+### Frontend
+- HTML
+- CSS
+- JavaScript
+- React
+- Tailwind CSS
+
+### Backend
+- Node.js
+- Express
+- Banco de dados (ex: MySQL / SQLite / MongoDB)
+
+
+
+## 📂 Estrutura do projeto
+
+```bash
+alerta-vizinhanca/
+├── backend/
+├── frontend/
+│   ├── src/
+│   ├── pages/
+│   ├── components/
+│   └── services/
+└── README.md
