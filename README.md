@@ -1,52 +1,62 @@
 # 🚨 Alerta Vizinhança
 
-Aplicação web desenvolvida para auxiliar comunidades no registro e acompanhamento de alertas de segurança, promovendo comunicação rápida entre moradores e fortalecimento da vigilância comunitária.
+Aplicação web desenvolvida para auxiliar comunidades no registro e acompanhamento de alertas de segurança, promovendo comunicação rápida entre moradores e fortalecendo a vigilância comunitária.
 
-
+---
 
 ## 🧠 Sobre o projeto
 
-O **Alerta Vizinhança** permite que usuários registrem ocorrências e alertas relevantes para sua região, facilitando o compartilhamento de informações importantes de forma simples e acessível.
+O **Alerta Vizinhança** é um sistema web que permite que usuários autenticados registrem e visualizem alertas de segurança de forma organizada e acessível.
 
-O projeto foi desenvolvido com foco em organização de código, usabilidade e simulação de um sistema real utilizado por comunidades e bairros.
+O projeto simula uma aplicação real utilizada por comunidades, com foco em organização de código, separação de responsabilidades entre frontend e backend e boas práticas no desenvolvimento fullstack.
 
-
+---
 
 ## 🚀 Funcionalidades
 
 - Cadastro e login de usuários
-- Registro de alertas e ocorrências
+- Autenticação de usuários
+- Registro de alertas de segurança
 - Visualização de alertas cadastrados
-- Interface amigável e responsiva
-- Separação entre frontend e backend
-- Organização em componentes e rotas
+- Navegação entre páginas utilizando rotas
+- Interface responsiva e amigável
+- Comunicação entre frontend e backend via API
 
-
+---
 
 ## 🛠️ Tecnologias utilizadas
 
 ### Frontend
-- HTML
-- CSS
-- JavaScript
 - React
+- Vite
+- JavaScript
 - Tailwind CSS
+- React Router DOM
 
 ### Backend
 - Node.js
 - Express
-- Banco de dados (ex: MySQL / SQLite / MongoDB)
+- Autenticação de usuários
+- API REST
 
+> 📌 *O projeto ainda não possui banco de dados persistente, sendo estruturado para futura integração.*
 
+---
 
 ## 📂 Estrutura do projeto
 
 ```bash
 alerta-vizinhanca/
 ├── backend/
+│   ├── src/
+│   ├── routes/
+│   ├── controllers/
+│   └── server.js
 ├── frontend/
 │   ├── src/
 │   ├── pages/
 │   ├── components/
-│   └── services/
+│   ├── services/
+│   └── main.jsx
 └── README.md
+
