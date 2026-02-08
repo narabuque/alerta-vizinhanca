@@ -1,75 +1,95 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import Header from "../components/Header";
 
-export default function Cadastro() {
+function Cadastro() {
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [mensagem, setMensagem] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const resposta = await fetch("http://localhost:3000/cadastro", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ nome, email, senha }),
+    });
+
+    const dados = await resposta.json();
+    setMensagem(dados.mensagem);
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="w-full max-w-sm bg-white rounded-2x1 shadow-xl p-6">
+      <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-sm">
 
-        <Header titulo="Cadastro"/>
+        <h1 className="text-2xl font-bold text-center mb-6">
+          Criar conta
+        </h1>
 
-        {/*Cabeçalho */}
-
-        <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold">Cadastro</h1>
-          <p className="text-gray-500 text-sm mt-1">Crie sua conta para enviar alertas</p>
-        </div>
-
-        {/* Formulário */}
-
-        <form className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="text-sm text-gray-00">Nome</label>
-            <input type="text" 
-            placeholder="Seu nome" 
-            className="w-full mt-1 px-4 py-2 border rounded-lg focus:outline" />
-          </div>
-
-
-          <div>
-            <label className="text-sm text-gray-600">Endereço</label>
-            <input type="text" 
-            placeholder="Rua, bairro" 
-            className="w-full mt-1 px-4 py-2 border rounded-lg focus:outline-noe focus:ring-blue-500"/>
+            <label className="text-sm text-gray-600">Nome</label>
+            <input
+              type="text"
+              placeholder="Seu nome"
+              value={nome}
+              onChange={(e) => setNome(e.target.value)}
+              className="w-full mt-1 p-3 border rounded-lg"
+            />
           </div>
 
           <div>
-            <label className="text-sm text-gray-600">Telefone</label>
-            <input type="tel" 
-            placeholder="(99) 99999-9999" 
-            className="w-full mt-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-blue-500"/>
+            <label className="text-sm text-gray-600">E-mail</label>
+            <input
+              type="email"
+              placeholder="seuemail@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full mt-1 p-3 border rounded-lg"
+            />
           </div>
 
-          {/* Tipo de usuário */}
-
-          <div className="flex gap-3">
-            <button type="button"
-            className="flex-1 border rounded-lg py-2 text-sm hover:bg-blue-50 hover:border-blue-600">
-              Morador</button>
-
-              <button type="button" 
-              className="flex-1 border rounded-lg py-2 text-sm hover:bg-blue-50 hover:border-blue-600">
-                Comerciante</button>
+          <div>
+            <label className="text-sm text-gray-600">Senha</label>
+            <input
+              type="password"
+              placeholder="••••••••"
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
+              className="w-full mt-1 p-3 border rounded-lg"
+            />
           </div>
 
-          <button type="submit"
-          className="w-full bg-orange-500 text-white py-2 rounded-lg font-semibold hover:bg-orange-600 transition">
-            Finalizar cadastro
-            </button>
+          <button
+            type="submit"
+            className="w-full bg-blue-600 text-white p-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+          >
+            Cadastrar
+          </button>
         </form>
 
-          {/* Voltar */}
-        <div className="text-center mt-4">
+        {mensagem && (
+          <p className="text-center text-sm mt-4 text-green-600">
+            {mensagem}
+          </p>
+        )}
+
+        <p className="text-center text-sm mt-4 text-gray-600">
+          Já tem conta?{" "}
           <Link
-            to="/login"
-            className="text-sm text-blue-600 hover:underline"
+            to="/"
+            className="text-blue-600 font-semibold hover:underline"
           >
-            Voltar para o login
+            Entrar
           </Link>
-        </div>
-      
-      
+        </p>
       </div>
     </div>
   );
 }
+
+export default Cadastro;

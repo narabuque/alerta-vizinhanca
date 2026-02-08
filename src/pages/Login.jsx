@@ -1,13 +1,37 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
+function Login() {
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [mensagem, setMensagem] = useState("");
 
-export default function Login() {
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const resposta = await fetch("http://localhost:3000/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email, senha }),
+    });
+
+    const dados = await resposta.json();
+
+    if (resposta.ok) {
+      navigate("/alerta");
+    } else {
+      setMensagem(dados.mensagem);
+    }
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-blue-900">
-      <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl p-6">
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-sm">
 
-      
-        
         {/* Logo / Título */}
         <div className="text-center mb-6">
           <h1 className="text-2xl font-bold text-blue-700">
@@ -19,12 +43,14 @@ export default function Login() {
         </div>
 
         {/* Formulário */}
-        <form className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="text-sm text-gray-600">E-mail</label>
             <input
               type="email"
               placeholder="seuemail@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               className="w-full mt-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
@@ -34,6 +60,8 @@ export default function Login() {
             <input
               type="password"
               placeholder="••••••••"
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
               className="w-full mt-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
@@ -46,32 +74,31 @@ export default function Login() {
           </button>
         </form>
 
+        {mensagem && (
+          <p className="text-center text-sm mt-4 text-red-600">
+            {mensagem}
+          </p>
+        )}
 
-<div className="space-y-3 mt-6">
+        <div className="space-y-3 mt-6">
+          <hr className="border-t border-gray-200 my-6" />
 
+          {/* Botão Google */}
+          <button className="w-full flex items-center justify-center gap-3 bg-blue-700 text-white py-1 rounded-lg font-semibold hover:bg-blue-600 transition">
+            <span className="bg-white text-blue-700 w-7 h-7 flex items-center justify-center rounded-lg font-bold">
+              G
+            </span>
+            ENTRE COM O GOOGLE
+          </button>
 
-  <hr className="border-t border-gray-200 my-6" />
-
-
-  {/* Botão Google */}
-  <button className="w-full flex items-center justify-center gap-3 bg-blue-700 text-white py-1 rounded-lg font-semibold hover:bg-blue-600 transition border-0 border-t-20">
-    <span className="bg-white text-blue-700 w-7 h-7 flex items-center justify-center rounded-lg font-bold">
-      G
-    </span>
-    ENTRE COM O GOOGLE
-  </button>
-
-  {/* Botão Facebook */}
-  <button className="w-full flex items-center justify-center gap-3 bg-blue-700 text-white py-1 rounded-lg font-semibold hover:bg-blue-800 transition">
-    <span className="bg-white text-blue-700 w-7 h-7 flex items-center justify-center rounded-lg font-bold">
-      f
-    </span>
-    ENTRE COM O FACEBOOK
-  </button>
-
-</div>
-
-
+          {/* Botão Facebook */}
+          <button className="w-full flex items-center justify-center gap-3 bg-blue-700 text-white py-1 rounded-lg font-semibold hover:bg-blue-800 transition">
+            <span className="bg-white text-blue-700 w-7 h-7 flex items-center justify-center rounded-lg font-bold">
+              f
+            </span>
+            ENTRE COM O FACEBOOK
+          </button>
+        </div>
 
         {/* Links */}
         <div className="text-center mt-4 space-y-2">
@@ -93,3 +120,5 @@ export default function Login() {
     </div>
   );
 }
+
+export default Login;
