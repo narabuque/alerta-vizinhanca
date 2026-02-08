@@ -1,16 +1,62 @@
-# React + Vite
+# 🚨 Alerta Vizinhança
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web desenvolvida para auxiliar comunidades no registro e acompanhamento de alertas de segurança, promovendo comunicação rápida entre moradores e fortalecendo a vigilância comunitária.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🧠 Sobre o projeto
 
-## React Compiler
+O **Alerta Vizinhança** é um sistema web que permite que usuários autenticados registrem e visualizem alertas de segurança de forma organizada e acessível.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+O projeto simula uma aplicação real utilizada por comunidades, com foco em organização de código, separação de responsabilidades entre frontend e backend e boas práticas no desenvolvimento fullstack.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Funcionalidades
+
+- Cadastro e login de usuários
+- Autenticação de usuários
+- Registro de alertas de segurança
+- Visualização de alertas cadastrados
+- Navegação entre páginas utilizando rotas
+- Interface responsiva e amigável
+- Comunicação entre frontend e backend via API
+
+---
+
+## 🛠️ Tecnologias utilizadas
+
+### Frontend
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- React Router DOM
+
+### Backend
+- Node.js
+- Express
+- Autenticação de usuários
+- API REST
+
+> 📌 *O projeto ainda não possui banco de dados persistente, sendo estruturado para futura integração.*
+
+---
+
+## 📂 Estrutura do projeto
+
+```bash
+alerta-vizinhanca/
+├── backend/
+│   ├── src/
+│   ├── routes/
+│   ├── controllers/
+│   └── server.js
+├── frontend/
+│   ├── src/
+│   ├── pages/
+│   ├── components/
+│   ├── services/
+│   └── main.jsx
+└── README.md
+
